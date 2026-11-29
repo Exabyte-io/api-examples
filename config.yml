@@ -84,7 +84,7 @@ notebooks:
       - requests
       - mat3ra-ade
       - mat3ra-mode
-      - mat3ra-wode
+      - mat3ra-wode[tools]
       - mat3ra-prode
   - name: torch
     packages_pyodide:

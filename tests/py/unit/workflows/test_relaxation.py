@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 from ase.calculators.emt import EMT
 from mat3ra.code.array_with_ids import ArrayWithIds
+from mat3ra.esse.models.properties_directory.enum_options import ProtoPropertyEnum
 from mat3ra.made.material import Material
 from mat3ra.made.tools.calculate import calculate_total_energy
 from mat3ra.made.tools.helpers import create_slab
@@ -78,8 +79,9 @@ def test_relax_material(material, fixed_atom_indices, along_z_only, xy_unchanged
 
 def test_relax_material_honors_material_constraints():
     constrained = Z_DISPLACED.clone()
-    constrained.basis.constraints = ArrayWithIds.from_values(
-        [[index != TOP_ATOM] * 3 for index in range(constrained.basis.number_of_atoms)]
+    constrained.basis.atomic_properties.set_by_name(
+        ProtoPropertyEnum.atomic_constraints,
+        ArrayWithIds.from_values([[index != TOP_ATOM] * 3 for index in range(constrained.basis.number_of_atoms)]),
     )
     relaxed = relax_material(constrained, CALCULATOR, along_z_only=True, **RELAX)
     before, after = _cartesian_positions(constrained), _cartesian_positions(relaxed)

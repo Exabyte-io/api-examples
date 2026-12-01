@@ -36,7 +36,7 @@ materials = [
   "mat3ra-notebooks-utils[utils_standata]",
   "pymatgen==2024.4.13",
   "pymatgen-analysis-defects<=2024.4.23",
-  "mat3ra-made>=2026.11.30.post1",
+  "mat3ra-made",
   "mat3ra-periodic-table"
 ]
 workflows = [

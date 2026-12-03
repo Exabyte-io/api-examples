@@ -15,8 +15,10 @@ import os
 
 import requests
 from mat3ra.api_client import ACCESS_TOKEN_ENV_VAR, APIClient, AuthContext
+from mat3ra.api_client.tools.auth import get_oidc_base_url
+from mat3ra.api_client.tools.auth.token import store_token_data_in_environment
 
-from .core.api.auth import authenticate_oidc, get_oidc_base_url, store_token_data_in_environment
+from .core.api.auth import authenticate_oidc
 from .io import get_data
 from .ipython.ui import show_device_flow_popup
 from .primitive.environment import is_pyodide_environment

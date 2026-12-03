@@ -67,7 +67,7 @@ notebooks:
       - ipywidgets
       - tabulate==0.9.0
       - mat3ra-utils
-      - mat3ra-api-client[tools]>=2026.11.4.post0
+      - mat3ra-api-client[tools]>=2026.12.3.post0
   - name: dataframe
     packages_pyodide:
       - jinja2
@@ -79,13 +79,13 @@ notebooks:
       - emfs:/drive/packages/pydantic_core-2.18.2-py3-none-any.whl
       - emfs:/drive/packages/pydantic-2.7.1-py3-none-any.whl
       - mat3ra-standata
-      - mat3ra-ide
-      - mat3ra-api-client[tools]>=2026.11.4.post0
+      - mat3ra-ide>=2026.12.3.post0
+      - mat3ra-api-client[tools]>=2026.12.3.post0
       - requests
       - mat3ra-ade
       - mat3ra-mode
-      - mat3ra-wode[tools]
-      - mat3ra-prode
+      - mat3ra-wode[tools]>=2026.12.3.post0
+      - mat3ra-prode>=2026.12.3.post0
   - name: torch
     packages_pyodide:
       - emfs:/drive/packages/torch-2.1.0a0-cp311-cp311-emscripten_3_1_45_wasm32.whl

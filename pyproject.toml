@@ -24,7 +24,7 @@ utils_standata = [
   "mat3ra-standata",
 ]
 api = [
-  "mat3ra-api-client>=2026.11.4.post0",
+  "mat3ra-api-client[tools]>=2026.12.3.post0",
 ]
 materials = [
   # ase >=3.25.0 is required for supercell to be generated,
@@ -43,7 +43,7 @@ workflows = [
   "mat3ra-notebooks-utils[materials]",
   "mat3ra-esse",
   "mat3ra-mode",
-  "mat3ra-wode",
+  "mat3ra-wode[tools]",
   "mat3ra-ade",
   "mat3ra-prode",
   "mat3ra-ide",

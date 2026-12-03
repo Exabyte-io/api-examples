@@ -16,7 +16,7 @@ from mat3ra.api_client.tools.job import (
 from mat3ra.ide.compute import Compute
 from mat3ra.made.material import Material
 from mat3ra.wode import Workflow
-from mat3ra.wode.tools.espresso import get_kgrid_of_job
+from mat3ra.wode.tools.espresso import job_get_kgrid as get_kgrid_of_job
 from mat3ra.wode.tools.workflow import get_kgrid_query
 
 from ....auth import reauthenticate

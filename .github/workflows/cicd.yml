@@ -83,6 +83,17 @@ jobs:
           github-token: ${{ secrets.BOT_GITHUB_TOKEN }}
           pypi-api-token: ${{ secrets.PYPI_API_TOKEN }}
 
+      # Uses the tag, Python, build and twine of the step above.
+      - name: Publish mat3ra-notebooks
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          python -m pip install jupytext
+          python src/notebooks/build_content.py
+          python -m build src/notebooks
+          twine upload --verbose src/notebooks/dist/*
+
 # TODO: Add back when when fixed.
 #  build-and-deploy-docs:
 #    runs-on: ubuntu-24.04

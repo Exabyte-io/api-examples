@@ -8,7 +8,8 @@ from . import db
 # The files JupyterLite serves, notebooks as Markdown, under its paths; written by build_content.py.
 CONTENT_PATH = Path(__file__).parent / "content"
 FILE_SUFFIXES = (".md", ".py")
-HEADING_PATTERN = re.compile(r"^#+ +(.+)$", re.MULTILINE)
+# Markdown allows up to three spaces before a heading.
+HEADING_PATTERN = re.compile(r"^ {0,3}#+ +(.+)$", re.MULTILINE)
 
 
 def read_files(content_path: Path) -> Dict[str, str]:

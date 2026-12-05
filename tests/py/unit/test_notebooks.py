@@ -13,7 +13,7 @@ SCRIPT_PATH = "experiments/alchemi/scripts/afir_alchemi.py"
 SCRIPT_TEXT = "# AFIR reaction-path search with ALCHEMI.\nprint('done')\n"
 TEXT_BY_PATH = {
     "README.md": "# Mat3ra API Examples\n\nNotebooks of the REST API and Materials Designer.\n",
-    CREATE_MATERIAL_PATH: "# Create Material\n\nUpload a material to the account.\n",
+    CREATE_MATERIAL_PATH: " # Create Material\n\nUpload a material to the account.\n",
     CREATE_SLAB_PATH: "<!-- #region -->\n# Create a slab\n\nCreate a slab from a bulk material.\n",
     VACANCY_PATH: "# Vacancy in boron nitride\n\nA vacancy in h-BN, as in Bertoldo et al. 2022.\n",
     FORMATION_ENERGY_PATH: "Computes the formation energy of the vacancy in h-BN.\n",

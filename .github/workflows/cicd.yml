@@ -58,6 +58,10 @@ jobs:
           unit-test-directory: tests/py/unit
           bot-ssh-key: ${{ secrets.BOT_GITHUB_KEY }}
 
+      # A notebook jupytext cannot read fails here, before publish-py-package releases anything.
+      - name: Build mat3ra-notebooks content
+        run: python src/notebooks/build_content.py
+
   publish-py-package:
     needs: [run-linter, run-py-tests]
     runs-on: ubuntu-24.04

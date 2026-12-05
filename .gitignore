@@ -110,3 +110,6 @@ examples/assets/Molecules_Dataset_Collection
 pw_scf.*
 examples/**/*.html
 .DS_Store
+
+# Written by src/notebooks/build_content.py
+src/notebooks/mat3ra/notebooks/content/

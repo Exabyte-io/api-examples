@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import jupytext
 import pytest
 from build_content import copy_scripts, write_markdown
@@ -70,6 +72,11 @@ def content(tmp_path, monkeypatch):
 @pytest.mark.parametrize("case", SEARCH_CASES)
 def test_find_files(case, content):
     assert notebooks.find_files(case["query"]) == case["files"]
+
+
+def test_find_files_from_another_thread(content):
+    with ThreadPoolExecutor(1) as executor:
+        assert executor.submit(notebooks.find_files, "afir").result() == [(SCRIPT_PATH, "")]
 
 
 def test_read_files(content):

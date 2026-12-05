@@ -7,7 +7,8 @@ def create_search_table(text_by_path: Dict[str, str]) -> sqlite3.Connection:
     """
     Returns an in-memory SQLite full-text table of the files, their path and text, for find_files.
     """
-    connection = sqlite3.connect(":memory:")
+    # Only read after this, so callers on any thread, such as a server's worker threads, can search it.
+    connection = sqlite3.connect(":memory:", check_same_thread=False)
     connection.execute("CREATE VIRTUAL TABLE files USING fts5(path, text)")
     connection.executemany("INSERT INTO files VALUES (?, ?)", text_by_path.items())
     return connection

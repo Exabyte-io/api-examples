@@ -94,6 +94,12 @@ jobs:
           python -m build src/notebooks
           twine upload --verbose src/notebooks/dist/*
 
+      # The MCP server installs the newest mat3ra-notebooks when it is deployed.
+      - name: Deploy mcp-server
+        env:
+          GH_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
+        run: gh workflow run deploy-service.yml --repo mat3ra/mcp-server --ref main
+
 # TODO: Add back when when fixed.
 #  build-and-deploy-docs:
 #    runs-on: ubuntu-24.04

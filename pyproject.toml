@@ -97,9 +97,9 @@ all_dev = [
   "mat3ra-notebooks-utils[forcefields]",
 ]
 [project.urls]
-homepage = "https://exabyte-io.github.io/api-examples"
-documentation = "https://exabyte-io.github.io/api-examples"
-repository = "https://github.com/Exabyte-io/api-examples"
+homepage = "https://mat3ra.github.io/api-examples"
+documentation = "https://mat3ra.github.io/api-examples"
+repository = "https://github.com/mat3ra/api-examples"
 
 [build-system]
 requires = ["setuptools>=64", "setuptools_scm[toml]>=6.2", "wheel"]

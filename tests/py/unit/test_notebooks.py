@@ -28,7 +28,7 @@ SEARCH_CASES = [
         "query": 'NOT "API',
         "files": [(CREATE_MATERIAL_PATH, "Create Material"), ("README.md", "Mat3ra API Examples")],
     },
-    {"query": "afir", "files": [(SCRIPT_PATH, "AFIR reaction-path search with ALCHEMI.")]},
+    {"query": "afir", "files": [(SCRIPT_PATH, "")]},
     {"query": "", "files": []},
 ]
 FOLDER_CASES = [

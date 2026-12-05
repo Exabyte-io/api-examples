@@ -25,11 +25,12 @@ TEXT_BY_PATH = read_files(CONTENT_PATH)
 SEARCH_TABLE = db.create_search_table(TEXT_BY_PATH)
 
 
-def get_title(text: str) -> str:
+def get_title(path: str) -> str:
     """
-    Returns the text of the first Markdown heading in text, or "" when it has none.
+    Returns the text of the first Markdown heading of the file at path, or "" when it has none; a Python file has no
+    title, its path names it.
     """
-    heading = HEADING_PATTERN.search(text)
+    heading = HEADING_PATTERN.search(TEXT_BY_PATH[path]) if path.endswith(".md") else None
     return heading.group(1).strip() if heading else ""
 
 
@@ -37,7 +38,7 @@ def find_files(query: str) -> List[Tuple[str, str]]:
     """
     Returns the path and title of each file whose path or text holds any word of query, best match first.
     """
-    return [(path, get_title(TEXT_BY_PATH[path])) for path in db.find_files(SEARCH_TABLE, query)]
+    return [(path, get_title(path)) for path in db.find_files(SEARCH_TABLE, query)]
 
 
 def list_folder(path: str) -> List[str]:

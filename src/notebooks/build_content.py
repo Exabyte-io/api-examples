@@ -1,6 +1,6 @@
 """
-Writes the notebooks and Markdown files that JupyterLite publishes from this repository as Markdown into the package's
-content folder, under the paths JupyterLite serves them at, before the package is built.
+Writes the notebooks, Markdown and Python files that JupyterLite publishes from this repository into the package's
+content folder, under the paths JupyterLite serves them at, notebooks as Markdown, before the package is built.
 """
 
 import re
@@ -38,6 +38,15 @@ def write_markdown(source_path: Path, content_path: Path) -> None:
         markdown_path.write_text(NOTEBOOK_LINK_PATTERN.sub(r"\1.md", markdown_text), encoding="utf-8")
 
 
+def copy_scripts(source_path: Path, content_path: Path) -> None:
+    """
+    Copies each Python file in source_path to the same relative path in content_path, as it is.
+    """
+    for script_path in sorted(source_path.rglob("*.py")):
+        (content_path / script_path.relative_to(source_path)).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(script_path, content_path / script_path.relative_to(source_path))
+
+
 def build_content() -> None:
     """
     Builds CONTENT_PATH anew from SERVED_PATH_BY_SOURCE_PATH; README.md points at the notebooks under their served
@@ -46,6 +55,7 @@ def build_content() -> None:
     shutil.rmtree(CONTENT_PATH, ignore_errors=True)
     for source_path, served_path in SERVED_PATH_BY_SOURCE_PATH.items():
         write_markdown(REPOSITORY_ROOT_PATH / source_path, CONTENT_PATH / served_path)
+        copy_scripts(REPOSITORY_ROOT_PATH / source_path, CONTENT_PATH / served_path)
     readme_path = CONTENT_PATH / "README.md"
     readme_path.write_text(readme_path.read_text(encoding="utf-8").replace("examples/", "api/"), encoding="utf-8")
 

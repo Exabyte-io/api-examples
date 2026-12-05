@@ -5,21 +5,22 @@ from typing import Dict, List, Tuple
 
 from . import db
 
-# The notebooks and Markdown files as JupyterLite serves them, written by build_content.py.
+# The files JupyterLite serves, notebooks as Markdown, under its paths; written by build_content.py.
 CONTENT_PATH = Path(__file__).parent / "content"
+FILE_SUFFIXES = (".md", ".py")
 HEADING_PATTERN = re.compile(r"^#+ +(.+)$", re.MULTILINE)
 
 
 def read_files(content_path: Path) -> Dict[str, str]:
     """
-    Returns the text of every Markdown file in content_path, by its path there.
+    Returns the text of every non-blank file in content_path with a suffix of FILE_SUFFIXES, by its path there.
     """
-    return {
-        path.relative_to(content_path).as_posix(): path.read_text(encoding="utf-8")
-        for path in sorted(content_path.rglob("*.md"))
-    }
+    file_paths = sorted(path for path in content_path.rglob("*") if path.suffix in FILE_SUFFIXES)
+    text_by_path = {path.relative_to(content_path).as_posix(): path.read_text(encoding="utf-8") for path in file_paths}
+    return {path: text for path, text in text_by_path.items() if text.strip()}
 
 
+# Each file's text by its served path, e.g. made/create_slab.md: how the files are listed and read.
 TEXT_BY_PATH = read_files(CONTENT_PATH)
 SEARCH_TABLE = db.create_search_table(TEXT_BY_PATH)
 
@@ -37,13 +38,6 @@ def find_files(query: str) -> List[Tuple[str, str]]:
     Returns the path and title of each file whose path or text holds any word of query, best match first.
     """
     return [(path, get_title(TEXT_BY_PATH[path])) for path in db.find_files(SEARCH_TABLE, query)]
-
-
-def read_file(path: str) -> str:
-    """
-    Returns the text of the file at path.
-    """
-    return TEXT_BY_PATH[path]
 
 
 def list_folder(path: str) -> List[str]:

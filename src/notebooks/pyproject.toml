@@ -18,4 +18,4 @@ packages = ["mat3ra.notebooks"]
 
 [tool.setuptools.package-data]
 # Written by build_content.py before the build.
-"mat3ra.notebooks" = ["content/**/*.md"]
+"mat3ra.notebooks" = ["content/**/*.md", "content/**/*.py"]

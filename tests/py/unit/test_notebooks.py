@@ -27,6 +27,10 @@ SEARCH_CASES = [
         "files": [(CREATE_SLAB_PATH, "Create a slab"), (CREATE_MATERIAL_PATH, "Create Material")],
     },
     {
+        "query": "slab_material",
+        "files": [(CREATE_SLAB_PATH, "Create a slab"), (CREATE_MATERIAL_PATH, "Create Material")],
+    },
+    {
         "query": 'NOT "API',
         "files": [(CREATE_MATERIAL_PATH, "Create Material"), ("README.md", "Mat3ra API Examples")],
     },

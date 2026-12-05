@@ -36,6 +36,7 @@ SEARCH_CASES = [
 FOLDER_CASES = [
     {"path": "", "rows": ["api/ (files: 1)", "experiments/ (files: 1)", "made/ (files: 3)", "README.md"]},
     {"path": "made", "rows": ["made/specific_examples/ (files: 2)", CREATE_SLAB_PATH]},
+    {"path": "made/", "rows": ["made/specific_examples/ (files: 2)", CREATE_SLAB_PATH]},
     {"path": "made/specific_examples", "rows": [VACANCY_PATH, FORMATION_ENERGY_PATH]},
 ]
 MARKDOWN_CASES = [

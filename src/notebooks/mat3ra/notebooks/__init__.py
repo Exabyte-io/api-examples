@@ -46,6 +46,7 @@ def list_folder(path: str) -> List[str]:
     """
     Returns the folder's sub-folders with their file count, then its files.
     """
+    path = path.rstrip("/")
     prefix = f"{path}/" if path else ""
     relative_paths = [file_path[len(prefix) :] for file_path in TEXT_BY_PATH if file_path.startswith(prefix)]
     file_count_by_subfolder = Counter(
